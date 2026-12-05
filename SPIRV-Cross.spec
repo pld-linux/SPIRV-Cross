@@ -21,7 +21,7 @@ URL:		https://github.com/KhronosGroup/SPIRV-Cross
 BuildRequires:	cmake >= 3.10
 BuildRequires:	libstdc++-devel >= 6:4.7
 BuildRequires:	python3 >= 1:3
-BuildRequires:	rpmbuild(macros) >= 1.605
+BuildRequires:	rpmbuild(macros) >= 2.047
 BuildRequires:	sed >= 4.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -55,14 +55,14 @@ przetwarzania modułów SPIR-V. Możliwości:
 
 %package libs
 Summary:	SPIRV-Cross shared library
-Summary(pl.UTF-8):	Biblioteka dzielona SPIRV-Cross
+Summary(pl.UTF-8):	Biblioteka współdzielona SPIRV-Cross
 Group:		Libraries
 
 %description libs
 SPIRV-Cross shared library.
 
 %description libs -l pl.UTF-8
-Biblioteka dzielona SPIRV-Cross.
+Biblioteka współdzielona SPIRV-Cross.
 
 %package devel
 Summary:	Header files for SPIR-V Cross library
@@ -95,9 +95,12 @@ Statyczne biblioteki SPIR-V Cross.
 %build
 install -d build
 cd build
+# .pc file generation expects relative CMAKE_INSTALL_*DIR
 %cmake .. \
+	-DCMAKE_INSTALL_INCLUDEDIR:PATH=include \
+	-DCMAKE_INSTALL_LIBDIR:PATH=%{_lib} \
 	-DSPIRV_CROSS_CLI=ON \
-	-DSPIRV_CROSS_STATIC=ON \
+	-DSPIRV_CROSS_STATIC=%{__ON_OFF static_libs} \
 	-DSPIRV_CROSS_SHARED=ON
 
 %{__make}
@@ -111,8 +114,8 @@ rm -rf $RPM_BUILD_ROOT
 %clean
 rm -rf $RPM_BUILD_ROOT
 
-%post libs -p /sbin/ldconfig
-%postun libs -p /sbin/ldconfig
+%post	libs -p /sbin/ldconfig
+%postun	libs -p /sbin/ldconfig
 
 %files
 %defattr(644,root,root,755)
