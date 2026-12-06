@@ -10,7 +10,7 @@ Summary(pl.UTF-8):	Narzędzie do analizy i konwersji SPIR-V do innych języków 
 Name:		SPIRV-Cross
 # CMakeLists.txt /SPIRV_CROSS_VERSION
 Version:	0.68.0
-Release:	1
+Release:	2
 License:	Apache v2.0
 Group:		Development/Tools
 #Source0Download: https://github.com/KhronosGroup/SPIRV-Cross/tags
@@ -80,7 +80,7 @@ Pliki nagłówkowe biblioteki SPIR-V Cross.
 Summary:	Static SPIR-V Cross libraries
 Summary(pl.UTF-8):	Statyczne biblioteki SPIR-V Cross
 Group:		Development/Libraries
-Requires:	%{name}devel%{?_isa} = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static SPIR-V Cross libraries.
